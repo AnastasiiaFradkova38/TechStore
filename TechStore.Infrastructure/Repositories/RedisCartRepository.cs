@@ -5,27 +5,22 @@ using TechStore.Core.Models;
 
 namespace TechStore.Infrastructure.Repositories;
 
-public class RedisCartRepository : ICartRepository
+public class RedisCartRepository(IConnectionMultiplexer redis) : ICartRepository
 {
-    private readonly IDatabase _database;
+    private readonly IDatabase _database = redis.GetDatabase();
     private static readonly TimeSpan CartExpiration = TimeSpan.FromDays(7);
-
-    public RedisCartRepository(IConnectionMultiplexer redis)
-    {
-        _database = redis.GetDatabase();
-    }
 
     private static string GetKey(string cartId) => $"cart:{cartId}";
 
     public async Task<Cart?> GetCartAsync(string cartId)
     {
-        var data = await _database.StringGetAsync(GetKey(cartId));
+        RedisValue data = await _database.StringGetAsync(GetKey(cartId));
         return data.IsNullOrEmpty ? null : JsonSerializer.Deserialize<Cart>(data!);
     }
 
     public async Task<Cart> UpdateCartAsync(Cart cart)
     {
-        var serialized = JsonSerializer.Serialize(cart);
+        string serialized = JsonSerializer.Serialize(cart);
         await _database.StringSetAsync(GetKey(cart.Id), serialized, CartExpiration);
         return cart;
     }

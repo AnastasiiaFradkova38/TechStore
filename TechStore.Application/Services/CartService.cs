@@ -12,31 +12,23 @@ public interface ICartService
     Task<bool> ClearCartAsync(string cartId);
 }
 
-public class CartService : ICartService
+public class CartService(ICartRepository cartRepository, IProductRepository productRepository)
+    : ICartService
 {
-    private readonly ICartRepository _cartRepository;
-    private readonly IProductRepository _productRepository;
-
-    public CartService(ICartRepository cartRepository, IProductRepository productRepository)
-    {
-        _cartRepository = cartRepository;
-        _productRepository = productRepository;
-    }
-
     public async Task<Cart> GetCartAsync(string cartId)
     {
-        return await _cartRepository.GetCartAsync(cartId) ?? new Cart { Id = cartId };
+        return await cartRepository.GetCartAsync(cartId) ?? new Cart { Id = cartId };
     }
 
     public async Task<Cart?> AddItemAsync(string cartId, CartItemDto itemDto)
     {
         if (itemDto.Quantity <= 0) return null;
 
-        var product = await _productRepository.GetByIdAsync(itemDto.ProductId);
+        Product? product = await productRepository.GetByIdAsync(itemDto.ProductId);
         if (product is null) return null;
 
-        var cart = await GetCartAsync(cartId);
-        var existingItem = cart.Items.FirstOrDefault(i => i.ProductId == itemDto.ProductId);
+        Cart cart = await GetCartAsync(cartId);
+        CartItem? existingItem = cart.Items.FirstOrDefault(i => i.ProductId == itemDto.ProductId);
 
         if (existingItem is not null)
         {
@@ -54,18 +46,18 @@ public class CartService : ICartService
             });
         }
 
-        return await _cartRepository.UpdateCartAsync(cart);
+        return await cartRepository.UpdateCartAsync(cart);
     }
 
     public async Task<Cart> RemoveItemAsync(string cartId, string productId)
     {
-        var cart = await GetCartAsync(cartId);
+        Cart cart = await GetCartAsync(cartId);
         cart.Items.RemoveAll(i => i.ProductId == productId);
-        return await _cartRepository.UpdateCartAsync(cart);
+        return await cartRepository.UpdateCartAsync(cart);
     }
 
     public async Task<bool> ClearCartAsync(string cartId)
     {
-        return await _cartRepository.DeleteCartAsync(cartId);
+        return await cartRepository.DeleteCartAsync(cartId);
     }
 }

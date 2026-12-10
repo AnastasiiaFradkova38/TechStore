@@ -6,20 +6,17 @@ using TechStore.Core.Models;
 
 namespace TechStore.Infrastructure.Repositories;
 
-public class ProductRepository : MongoRepository<Product>, IProductRepository
+public class ProductRepository(IMongoDatabase database)
+    : MongoRepository<Product>(database, "products"), IProductRepository
 {
-    public ProductRepository(IMongoDatabase database) : base(database, "products")
-    {
-    }
-
     public async Task<PagedResultDto<Product>> GetFilteredAsync(ProductFilterDto filter)
     {
-        var filterBuilder = Builders<Product>.Filter;
-        var filters = new List<FilterDefinition<Product>>();
+        FilterDefinitionBuilder<Product>? filterBuilder = Builders<Product>.Filter;
+        List<FilterDefinition<Product>> filters = [];
 
         if (!string.IsNullOrWhiteSpace(filter.Search))
         {
-            var regex = new BsonRegularExpression(filter.Search, "i");
+            BsonRegularExpression regex = new BsonRegularExpression(filter.Search, "i");
             filters.Add(filterBuilder.Or(
                 filterBuilder.Regex(p => p.Name, regex),
                 filterBuilder.Regex(p => p.Brand, regex)
@@ -41,11 +38,11 @@ public class ProductRepository : MongoRepository<Product>, IProductRepository
         if (filter.InStock == true)
             filters.Add(filterBuilder.Gt(p => p.Stock, 0));
 
-        var combinedFilter = filters.Count > 0
+        FilterDefinition<Product>? combinedFilter = filters.Count > 0
             ? filterBuilder.And(filters)
             : filterBuilder.Empty;
 
-        var sortDefinition = filter.SortBy?.ToLower() switch
+        SortDefinition<Product>? sortDefinition = filter.SortBy?.ToLower() switch
         {
             "price_asc" => Builders<Product>.Sort.Ascending(p => p.Price),
             "price_desc" => Builders<Product>.Sort.Descending(p => p.Price),
@@ -53,11 +50,11 @@ public class ProductRepository : MongoRepository<Product>, IProductRepository
             _ => Builders<Product>.Sort.Descending(p => p.CreatedAt)
         };
 
-        var page = Math.Max(1, filter.Page);
-        var pageSize = Math.Clamp(filter.PageSize, 1, 50);
+        int page = Math.Max(1, filter.Page);
+        int pageSize = Math.Clamp(filter.PageSize, 1, 50);
 
-        var totalCount = await _collection.CountDocumentsAsync(combinedFilter);
-        var items = await _collection
+        long totalCount = await Collection.CountDocumentsAsync(combinedFilter);
+        List<Product>? items = await Collection
             .Find(combinedFilter)
             .Sort(sortDefinition)
             .Skip((page - 1) * pageSize)
@@ -77,12 +74,12 @@ public class ProductRepository : MongoRepository<Product>, IProductRepository
     {
         if (!ObjectId.TryParse(productId, out _)) return false;
 
-        var filter = Builders<Product>.Filter.Eq(p => p.Id, productId);
-        var update = Builders<Product>.Update
+        FilterDefinition<Product>? filter = Builders<Product>.Filter.Eq(p => p.Id, productId);
+        UpdateDefinition<Product>? update = Builders<Product>.Update
             .Push(p => p.Reviews, review)
             .Set(p => p.AverageRating, newAverageRating);
 
-        var result = await _collection.UpdateOneAsync(filter, update);
+        UpdateResult? result = await Collection.UpdateOneAsync(filter, update);
         return result.ModifiedCount > 0;
     }
 }

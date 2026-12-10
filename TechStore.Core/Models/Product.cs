@@ -20,9 +20,7 @@ public class Product
     public double AverageRating { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-    // Динамічні характеристики (CPU, RAM, діагональ тощо)
     public Dictionary<string, object> Attributes { get; set; } = new();
 
-    // Вкладені відгуки
-    public List<Review> Reviews { get; set; } = new();
+    public List<Review> Reviews { get; set; } = [];
 }

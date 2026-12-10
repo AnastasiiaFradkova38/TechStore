@@ -14,8 +14,8 @@ public static class DependencyInjection
 {
     public static async Task InitializeMongoDbAsync(this IServiceProvider services)
     {
-        using var scope = services.CreateScope();
-        var database = scope.ServiceProvider.GetRequiredService<IMongoDatabase>();
+        using IServiceScope scope = services.CreateScope();
+        IMongoDatabase database = scope.ServiceProvider.GetRequiredService<IMongoDatabase>();
         await MongoDbInitializer.InitializeAsync(database);
     }
 
@@ -23,8 +23,7 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        // MongoDB
-        var mongoSettings = configuration
+        MongoDbSettings mongoSettings = configuration
             .GetSection("MongoDbSettings")
             .Get<MongoDbSettings>() ?? throw new InvalidOperationException("MongoDbSettings is missing.");
 
@@ -32,15 +31,13 @@ public static class DependencyInjection
         services.AddScoped<IMongoDatabase>(sp =>
             sp.GetRequiredService<IMongoClient>().GetDatabase(mongoSettings.DatabaseName));
 
-        // Redis
-        var redisSettings = configuration
+        RedisSettings redisSettings = configuration
             .GetSection("RedisSettings")
             .Get<RedisSettings>() ?? throw new InvalidOperationException("RedisSettings is missing.");
 
         services.AddSingleton<IConnectionMultiplexer>(_ =>
             ConnectionMultiplexer.Connect(redisSettings.ConnectionString));
 
-        // Repositories & Services
         services.AddScoped<IProductRepository, ProductRepository>();
         services.AddScoped<ICartRepository, RedisCartRepository>();
         services.AddScoped<ICacheService, RedisCacheService>();

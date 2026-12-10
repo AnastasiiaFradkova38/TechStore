@@ -9,7 +9,6 @@ public class ProductFilterDto
     public decimal? MaxPrice { get; set; }
     public bool? InStock { get; set; }
 
-    // Можливі значення: "price_asc", "price_desc", "rating_desc", "newest"
     public string? SortBy { get; set; } = "newest";
 
     public int Page { get; set; } = 1;

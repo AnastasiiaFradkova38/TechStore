@@ -8,26 +8,25 @@ public static class MongoDbInitializer
 {
     public static async Task InitializeAsync(IMongoDatabase database)
     {
-        var collection = database.GetCollection<Product>("products");
+        IMongoCollection<Product>? collection = database.GetCollection<Product>("products");
 
-        // 1. Створення індексів для фільтрації та сортування
-        var indexModels = new List<CreateIndexModel<Product>>
-        {
+        List<CreateIndexModel<Product>> indexModels =
+        [
             new(Builders<Product>.IndexKeys
                 .Ascending(p => p.Category)
                 .Ascending(p => p.Price)),
+
             new(Builders<Product>.IndexKeys.Ascending(p => p.Brand)),
             new(Builders<Product>.IndexKeys.Descending(p => p.AverageRating)),
             new(Builders<Product>.IndexKeys.Descending(p => p.CreatedAt))
-        };
+        ];
         await collection.Indexes.CreateManyAsync(indexModels);
 
-        // 2. Початкове заповнення (Seeding), якщо колекція порожня
-        var count = await collection.CountDocumentsAsync(_ => true);
+        long count = await collection.CountDocumentsAsync(_ => true);
         if (count > 0) return;
 
-        var seedProducts = new List<Product>
-        {
+        List<Product> seedProducts =
+        [
             new()
             {
                 Id = ObjectId.GenerateNewId().ToString(),
@@ -47,11 +46,9 @@ public static class MongoDbInitializer
                     ["Display"] = "13.6\" Liquid Retina",
                     ["WeightKg"] = 1.24
                 },
-                Reviews = new List<Review>
-                {
-                    new() { Author = "Alex", Rating = 5, Comment = "Silent, fast, and great battery life." }
-                }
+                Reviews = [new Review { Author = "Alex", Rating = 5, Comment = "Silent, fast, and great battery life." }]
             },
+
             new()
             {
                 Id = ObjectId.GenerateNewId().ToString(),
@@ -71,12 +68,13 @@ public static class MongoDbInitializer
                     ["Display"] = "14\" OLED 120Hz",
                     ["FingerprintReader"] = true
                 },
-                Reviews = new List<Review>
-                {
-                    new() { Author = "Maria", Rating = 5, Comment = "Best keyboard on a laptop." },
-                    new() { Author = "John", Rating = 4, Comment = "Pricey, but rock solid build." }
-                }
+                Reviews =
+                [
+                    new Review { Author = "Maria", Rating = 5, Comment = "Best keyboard on a laptop." },
+                    new Review { Author = "John", Rating = 4, Comment = "Pricey, but rock solid build." }
+                ]
             },
+
             new()
             {
                 Id = ObjectId.GenerateNewId().ToString(),
@@ -96,6 +94,7 @@ public static class MongoDbInitializer
                     ["5G"] = true
                 }
             },
+
             new()
             {
                 Id = ObjectId.GenerateNewId().ToString(),
@@ -115,6 +114,7 @@ public static class MongoDbInitializer
                     ["BatteryMah"] = 5000
                 }
             },
+
             new()
             {
                 Id = ObjectId.GenerateNewId().ToString(),
@@ -133,11 +133,9 @@ public static class MongoDbInitializer
                     ["BatteryHours"] = 30,
                     ["WeightGrams"] = 250
                 },
-                Reviews = new List<Review>
-                {
-                    new() { Author = "Kate", Rating = 5, Comment = "Noise cancellation is top tier." }
-                }
+                Reviews = [new Review { Author = "Kate", Rating = 5, Comment = "Noise cancellation is top tier." }]
             },
+
             new()
             {
                 Id = ObjectId.GenerateNewId().ToString(),
@@ -156,6 +154,7 @@ public static class MongoDbInitializer
                     ["WaterResistance"] = "IP54"
                 }
             },
+
             new()
             {
                 Id = ObjectId.GenerateNewId().ToString(),
@@ -175,6 +174,7 @@ public static class MongoDbInitializer
                     ["PowerDeliveryWatts"] = 90
                 }
             },
+
             new()
             {
                 Id = ObjectId.GenerateNewId().ToString(),
@@ -194,7 +194,7 @@ public static class MongoDbInitializer
                     ["Charging"] = "USB-C"
                 }
             }
-        };
+        ];
 
         await collection.InsertManyAsync(seedProducts);
     }
