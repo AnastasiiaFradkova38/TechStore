@@ -1,0 +1,56 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37930.15
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechStore.Api", "TechStore.Api\TechStore.Api.csproj", "{3C9C496E-09E4-4484-AFCA-B5A73F740B7F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechStore.Core", "TechStore.Core\TechStore.Core.csproj", "{D2408571-B537-4703-BD10-48A0320BFD87}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechStore.Infrastructure", "TechStore.Infrastructure\TechStore.Infrastructure.csproj", "{8C67ACB4-3B34-4E18-9EC4-14952DA3E215}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechStore.Application", "TechStore.Application\TechStore.Application.csproj", "{2BF1DED5-D7D2-4AF7-952B-D2522F277559}"
+EndProject
+Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "techstore.web", "TechStore.Web\techstore.web.esproj", "{21B1EE97-723C-B495-EC9B-18AD9C384B45}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		docker-compose.yml = docker-compose.yml
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3C9C496E-09E4-4484-AFCA-B5A73F740B7F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C9C496E-09E4-4484-AFCA-B5A73F740B7F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C9C496E-09E4-4484-AFCA-B5A73F740B7F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C9C496E-09E4-4484-AFCA-B5A73F740B7F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D2408571-B537-4703-BD10-48A0320BFD87}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D2408571-B537-4703-BD10-48A0320BFD87}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D2408571-B537-4703-BD10-48A0320BFD87}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D2408571-B537-4703-BD10-48A0320BFD87}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8C67ACB4-3B34-4E18-9EC4-14952DA3E215}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C67ACB4-3B34-4E18-9EC4-14952DA3E215}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C67ACB4-3B34-4E18-9EC4-14952DA3E215}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C67ACB4-3B34-4E18-9EC4-14952DA3E215}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2BF1DED5-D7D2-4AF7-952B-D2522F277559}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2BF1DED5-D7D2-4AF7-952B-D2522F277559}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2BF1DED5-D7D2-4AF7-952B-D2522F277559}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2BF1DED5-D7D2-4AF7-952B-D2522F277559}.Release|Any CPU.Build.0 = Release|Any CPU
+		{21B1EE97-723C-B495-EC9B-18AD9C384B45}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{21B1EE97-723C-B495-EC9B-18AD9C384B45}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{21B1EE97-723C-B495-EC9B-18AD9C384B45}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{21B1EE97-723C-B495-EC9B-18AD9C384B45}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{21B1EE97-723C-B495-EC9B-18AD9C384B45}.Release|Any CPU.Build.0 = Release|Any CPU
+		{21B1EE97-723C-B495-EC9B-18AD9C384B45}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D8BDC40A-3003-4400-93BF-AA089207EA34}
+	EndGlobalSection
+EndGlobal
